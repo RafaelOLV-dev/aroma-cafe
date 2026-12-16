@@ -59,7 +59,7 @@ export default function ProductCard({ product, index, onViewDetails }) {
             {product.tag}
           </span>
         )}
-        <span className="absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.25em] text-caramel-light">
+        <span className="absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.25em] text-gold-light">
           {product.category}
         </span>
         <span className="absolute bottom-4 right-4 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 text-xs text-crema/90 underline underline-offset-4">
@@ -71,7 +71,7 @@ export default function ProductCard({ product, index, onViewDetails }) {
         <h3 className="font-display text-2xl leading-tight">{product.name}</h3>
         <p className="mt-2 text-sm text-crema/55 leading-relaxed line-clamp-2">{product.description}</p>
         <div className="mt-auto pt-6 flex items-center justify-between">
-          <span className="font-display text-2xl text-caramel-light">{formatPrice(product.price)}</span>
+          <span className="font-display text-2xl text-gold-light">{formatPrice(product.price)}</span>
           <motion.button
             whileTap={{ scale: 0.85, rotate: 90 }}
             onClick={() => addToCart(product)}

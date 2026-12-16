@@ -8,7 +8,7 @@ export default function Footer() {
     <footer id="visite" className="relative overflow-hidden pt-32 pb-10">
       <div className="max-w-7xl mx-auto px-6">
         <Reveal className="text-center">
-          <p className="text-caramel uppercase tracking-[0.35em] text-xs font-semibold mb-6">— Venha nos visitar</p>
+          <p className="text-gold uppercase tracking-[0.35em] text-xs font-semibold mb-6">— Venha nos visitar</p>
           <h2 className="font-display text-6xl md:text-9xl font-light tracking-[-0.04em] leading-[0.9]">
             Sua xícara <br />
             <em className="text-gradient">está esperando.</em>

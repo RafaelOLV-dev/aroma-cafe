@@ -58,7 +58,7 @@ export default function ProductModal({ product, onClose }) {
               >
                 <X className="w-5 h-5" />
               </button>
-              <p className="text-caramel uppercase tracking-[0.3em] text-xs font-semibold">{product.category}</p>
+              <p className="text-gold uppercase tracking-[0.3em] text-xs font-semibold">{product.category}</p>
               <h2 className="font-display text-4xl md:text-5xl font-light mt-3 leading-tight">{product.name}</h2>
               <p className="mt-5 text-crema/70 leading-relaxed">{product.description}</p>
               {product.ingredients && (
@@ -71,7 +71,7 @@ export default function ProductModal({ product, onClose }) {
               <div className="mt-auto pt-10 flex items-center justify-between gap-4 border-t border-crema/10">
                 <div>
                   <p className="text-xs uppercase tracking-widest text-crema/40">Preço</p>
-                  <p className="font-display text-4xl text-caramel-light">{formatPrice(product.price)}</p>
+                  <p className="font-display text-4xl text-gold-light">{formatPrice(product.price)}</p>
                 </div>
                 {qty > 0 ? (
                   <div className="flex items-center gap-3 rounded-full bg-espresso border border-crema/10 p-1.5">

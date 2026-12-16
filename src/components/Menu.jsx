@@ -24,7 +24,7 @@ export default function Menu({ onViewDetails }) {
 
       <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-10 mb-14">
         <div>
-          <p className="text-caramel uppercase tracking-[0.35em] text-xs font-semibold mb-5">— O cardápio</p>
+          <p className="text-gold uppercase tracking-[0.35em] text-xs font-semibold mb-5">— O cardápio</p>
           <h2 className="font-display text-6xl md:text-8xl font-light tracking-[-0.03em] leading-[0.9]">
             Nosso <em className="text-gradient">menu</em>
           </h2>

@@ -9,6 +9,9 @@
   --color-latte: #cbb8a0;
   --color-caramel: #d6a25f;
   --color-caramel-light: #ecc58f;
+  /* Dourado das letras: um tom abaixo do caramel usado em botões e ícones. */
+  --color-gold: #c4924f;
+  --color-gold-light: #d9b07a;
   --color-ember: #c2410c;
 
   --font-display: 'Fraunces', Georgia, serif;
@@ -57,7 +60,7 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-caramel-light), var(--color-caramel) 45%, #f0d9b5 70%, var(--color-caramel));
+  background: linear-gradient(100deg, var(--color-gold-light), var(--color-gold) 45%, #dcc097 70%, var(--color-gold));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;

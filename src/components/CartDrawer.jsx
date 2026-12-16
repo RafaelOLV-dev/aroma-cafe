@@ -86,7 +86,7 @@ export default function CartDrawer() {
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
                             </div>
-                            <span className="font-display text-lg text-caramel-light">{formatPrice(item.price * item.quantity)}</span>
+                            <span className="font-display text-lg text-gold-light">{formatPrice(item.price * item.quantity)}</span>
                           </div>
                         </div>
                       </motion.div>
