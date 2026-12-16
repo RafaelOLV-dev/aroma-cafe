@@ -22,8 +22,8 @@ export default function About() {
   const imgY = useTransform(scrollYProgress, [0, 1], ['-12%', '12%'])
 
   return (
-    <section id="sobre" ref={ref} className="relative bg-roast py-32 overflow-hidden">
-      <div className="absolute -right-40 top-20 w-[500px] h-[500px] rounded-full bg-caramel/10 blur-[140px] pointer-events-none" />
+    <section id="sobre" ref={ref} className="relative py-32 overflow-hidden">
+      <div className="absolute -right-40 top-1/3 w-[500px] h-[500px] rounded-full bg-caramel/10 blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6">
         <Reveal className="max-w-4xl">
