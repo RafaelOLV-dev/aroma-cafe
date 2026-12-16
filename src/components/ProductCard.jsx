@@ -34,7 +34,7 @@ export default function ProductCard({ product, index, onViewDetails }) {
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, delay: Math.min(index, 7) * 0.06, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       style={{ rotateX, rotateY, transformPerspective: 900 }}

@@ -1,15 +1,12 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { HandHeart, Leaf, Sofa } from 'lucide-react'
+import { ArrowRight, HandHeart, Leaf, Sofa } from 'lucide-react'
+import { values } from '../data/paginas.js'
 import { brand } from '../data/site.js'
 import Reveal from './Reveal.jsx'
 import Testimonials from './Testimonials.jsx'
 
-const values = [
-  { icon: Leaf, title: 'Origem consciente', text: 'Grãos de pequenos produtores brasileiros que respeitamos e valorizamos.' },
-  { icon: HandHeart, title: 'Feito com as mãos', text: 'Cada bebida e lanche é preparado com carinho na nossa cozinha.' },
-  { icon: Sofa, title: 'Um refúgio urbano', text: 'Um espaço para respirar, conversar ou simplesmente estar presente.' },
-]
+const icons = { origem: Leaf, 'feito-com-as-maos': HandHeart, 'refugio-urbano': Sofa }
 
 const stats = [
   { value: '12+', label: 'Origens de grãos' },
@@ -64,19 +61,26 @@ export default function About() {
             </Reveal>
 
             <div className="space-y-4">
-              {values.map(({ icon: Icon, title, text }, i) => (
-                <Reveal key={title} delay={0.15 + i * 0.1}>
-                  <div className="group flex gap-5 rounded-3xl border border-crema/8 p-5 hover:border-caramel/40 hover:bg-crema/[0.03] transition-colors">
-                    <span className="grid place-items-center w-12 h-12 rounded-2xl bg-caramel/15 text-caramel flex-shrink-0 group-hover:bg-caramel group-hover:text-espresso transition-colors">
-                      <Icon className="w-5 h-5" />
-                    </span>
-                    <div>
-                      <p className="font-medium text-crema">{title}</p>
-                      <p className="text-crema/55 text-[15px] mt-1">{text}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
+              {values.map(({ slug, title, text }, i) => {
+                const Icon = icons[slug]
+                return (
+                  <Reveal key={slug} delay={0.15 + i * 0.1}>
+                    <a
+                      href={`#/${slug}`}
+                      className="group flex items-center gap-5 rounded-3xl border border-crema/8 p-5 hover:border-gold/50 hover:bg-crema/[0.03] transition-colors"
+                    >
+                      <span className="grid place-items-center self-start w-12 h-12 rounded-2xl bg-caramel/15 text-caramel flex-shrink-0 group-hover:bg-caramel group-hover:text-espresso transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <span className="flex-1">
+                        <span className="block font-medium text-crema">{title}</span>
+                        <span className="block text-crema/55 text-[15px] mt-1">{text}</span>
+                      </span>
+                      <ArrowRight className="w-5 h-5 flex-shrink-0 text-gold transition-transform group-hover:translate-x-1" />
+                    </a>
+                  </Reveal>
+                )
+              })}
             </div>
           </div>
         </div>

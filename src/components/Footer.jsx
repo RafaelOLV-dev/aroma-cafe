@@ -44,7 +44,7 @@ export default function Footer() {
           <Logo />
           <div className="text-center md:text-right">
             <p>© {new Date().getFullYear()} {brand.fullName}. Feito com café.</p>
-            <p className="mt-1 text-xs">Projeto demonstrativo: depoimentos, avaliações e números são fictícios.</p>
+            <p className="mt-1 text-xs">Projeto demonstrativo: depoimentos, avaliações, números e dados do café são fictícios. Fotos ilustrativas.</p>
           </div>
         </div>
       </div>

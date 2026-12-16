@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Marquee from './components/Marquee.jsx'
@@ -8,23 +9,72 @@ import Footer from './components/Footer.jsx'
 import ProductModal from './components/ProductModal.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
 import Toast from './components/Toast.jsx'
+import Intro from './intros/Intro.jsx'
+import HarvestScene from './intros/HarvestScene.jsx'
+import PourScene from './intros/PourScene.jsx'
+import MapScene from './intros/MapScene.jsx'
+import OriginPage from './pages/OriginPage.jsx'
+import KitchenPage from './pages/KitchenPage.jsx'
+import PlacePage from './pages/PlacePage.jsx'
+import useRoute from './useRoute.js'
+
+const HOME_TITLE = document.title
+
+const PAGES = {
+  origem: {
+    Page: OriginPage,
+    title: 'Origem consciente',
+    intro: { scene: HarvestScene, duration: 4.4, caption: 'Colhido à mão, grão por grão' },
+  },
+  'feito-com-as-maos': {
+    Page: KitchenPage,
+    title: 'Feito com as mãos',
+    intro: { scene: PourScene, duration: 4.2, caption: 'Coado na hora, direto na sua xícara' },
+  },
+  'refugio-urbano': {
+    Page: PlacePage,
+    title: 'Um refúgio urbano',
+    intro: { scene: MapScene, duration: 4.2, caption: 'A caminho do seu refúgio' },
+  },
+}
 
 export default function App() {
   const [selected, setSelected] = useState(null)
+  const route = useRoute()
+  const page = PAGES[route]
+  const reduceMotion = useReducedMotion()
+
+  // A intro toca toda vez que se entra numa página; "seen" guarda a que já terminou.
+  const [seen, setSeen] = useState('')
+  const playing = Boolean(page) && !reduceMotion && seen !== route
+  const finishIntro = useCallback(() => setSeen(route), [route])
+
+  useEffect(() => {
+    if (!page) setSeen('')
+    document.title = page ? `${page.title} — Aroma Café` : HOME_TITLE
+  }, [page])
 
   return (
     <div className="grain min-h-screen overflow-x-clip">
       <Header />
       <main>
-        <Hero />
-        <Marquee />
-        <Menu onViewDetails={setSelected} />
-        <About />
+        {page ? (
+          // A página já carrega atrás da intro; a troca de key refaz as animações de entrada dela.
+          <page.Page key={`${route}-${playing}`} />
+        ) : (
+          <>
+            <Hero />
+            <Marquee />
+            <Menu onViewDetails={setSelected} />
+            <About />
+          </>
+        )}
       </main>
       <Footer />
       <ProductModal product={selected} onClose={() => setSelected(null)} />
       <CartDrawer />
       <Toast />
+      <AnimatePresence>{playing && <Intro key={route} {...page.intro} onEnd={finishIntro} />}</AnimatePresence>
     </div>
   )
 }
