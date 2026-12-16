@@ -60,7 +60,8 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-gold-light), var(--color-gold) 45%, #dcc097 70%, var(--color-gold));
+  /* Começa e termina na mesma cor, e reto (90deg), para o brilho repetir sem emenda. */
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light) 30%, #dcc097 50%, var(--color-gold-light) 70%, var(--color-gold));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;

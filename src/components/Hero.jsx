@@ -80,10 +80,10 @@ export default function Hero() {
         >
           <a
             href="#menu"
-            className="group relative overflow-hidden rounded-full bg-caramel px-10 py-4 font-semibold text-espresso shadow-[0_10px_60px_-10px] shadow-caramel/70 transition-transform active:scale-95"
+            className="group relative overflow-hidden rounded-full bg-gold px-10 py-4 font-semibold text-espresso shadow-[0_10px_60px_-10px] shadow-gold/60 transition-transform active:scale-95"
           >
             <span className="relative z-10">Explorar o Menu</span>
-            <span className="absolute inset-0 -translate-x-full bg-caramel-light transition-transform duration-500 group-hover:translate-x-0" />
+            <span className="absolute inset-0 -translate-x-full bg-gold-light transition-transform duration-500 group-hover:translate-x-0" />
           </a>
           <a
             href="#sobre"

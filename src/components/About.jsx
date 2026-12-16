@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { HandHeart, Leaf, Sofa } from 'lucide-react'
 import { brand } from '../data/site.js'
 import Reveal from './Reveal.jsx'
+import Testimonials from './Testimonials.jsx'
 
 const values = [
   { icon: Leaf, title: 'Origem consciente', text: 'Grãos de pequenos produtores brasileiros que respeitamos e valorizamos.' },
@@ -46,16 +47,7 @@ export default function About() {
                 className="absolute inset-0 w-full h-full object-cover"
               />
             </div>
-            <motion.figure
-              initial={{ opacity: 0, x: 40, rotate: 4 }}
-              whileInView={{ opacity: 1, x: 0, rotate: -2 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute -bottom-10 -right-4 md:-right-10 max-w-[290px] rounded-3xl bg-crema text-espresso p-7 shadow-2xl"
-            >
-              <blockquote className="font-display text-xl leading-snug">“Aqui o tempo parece passar mais devagar.”</blockquote>
-              <figcaption className="text-sm text-espresso/60 mt-3">— Maria Clara, cliente desde o primeiro mês</figcaption>
-            </motion.figure>
+            <Testimonials />
           </Reveal>
 
           <div className="lg:col-span-5 space-y-10">

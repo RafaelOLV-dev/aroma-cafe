@@ -42,7 +42,10 @@ export default function Footer() {
 
         <div className="mt-20 pt-8 border-t border-crema/10 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-crema/40">
           <Logo />
-          <p>© {new Date().getFullYear()} {brand.fullName}. Feito com café.</p>
+          <div className="text-center md:text-right">
+            <p>© {new Date().getFullYear()} {brand.fullName}. Feito com café.</p>
+            <p className="mt-1 text-xs">Projeto demonstrativo: depoimentos, avaliações e números são fictícios.</p>
+          </div>
         </div>
       </div>
 
