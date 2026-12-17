@@ -16,13 +16,15 @@ function Row({ product, onViewDetails }) {
   const { addToCart } = useCart()
   return (
     <li className="group flex min-w-0 items-center gap-3 md:gap-4 py-5 border-b border-crema/10">
-      <button onClick={() => onViewDetails(product)} className="flex flex-1 min-w-0 items-center gap-4 text-left">
-        <img src={product.image} alt="" loading="lazy" className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-2xl object-cover" />
+      <button onClick={() => onViewDetails(product)} className="flex flex-1 min-w-0 items-center gap-3 sm:gap-4 text-left">
+        <img src={product.image} alt="" loading="lazy" className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 flex-shrink-0 rounded-2xl object-cover" />
         <span className="flex-1 min-w-0">
-          <span className="flex items-baseline gap-3">
-            <span className="font-display text-xl md:text-2xl leading-tight group-hover:text-gold-light transition-colors">{product.name}</span>
-            <span aria-hidden="true" className="flex-1 min-w-4 border-b-2 border-dotted border-crema/20" />
-            <span className="font-display text-xl md:text-2xl text-gold-light whitespace-nowrap">{formatPrice(product.price)}</span>
+          {/* Onde a coluna é estreita (celular, e as duas colunas abaixo de 1280px) o preço desce para baixo
+              do nome, para o nome caber numa linha; com espaço, volta o formato impresso: nome ····· preço. */}
+          <span className="flex flex-col sm:flex-row sm:items-baseline sm:gap-3 md:flex-col md:gap-0 xl:flex-row xl:gap-3">
+            <span className="font-display text-lg sm:text-xl md:text-lg lg:text-xl xl:text-[1.375rem] leading-tight group-hover:text-gold-light transition-colors">{product.name}</span>
+            <span aria-hidden="true" className="hidden sm:block md:hidden xl:block flex-1 min-w-2 border-b-2 border-dotted border-crema/20" />
+            <span className="mt-0.5 sm:mt-0 md:mt-0.5 xl:mt-0 font-display text-base sm:text-xl md:text-lg xl:text-[1.375rem] text-gold-light whitespace-nowrap">{formatPrice(product.price)}</span>
           </span>
           <span className="mt-1 block text-sm text-crema/55 leading-relaxed line-clamp-2">
             {product.tag && (
