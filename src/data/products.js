@@ -14,6 +14,7 @@ export const products = [
   },
   {
     id: 2,
+    featured: true,
     name: 'Cappuccino Cremoso',
     price: 14.9,
     description: 'Espresso com leite vaporizado e espuma aveludada de leite.',
@@ -71,6 +72,7 @@ export const products = [
   },
   {
     id: 4,
+    featured: true,
     name: 'Iced Latte Baunilha',
     price: 16.9,
     description: 'Café gelado com leite e um toque suave de baunilha de Madagascar.',
@@ -154,6 +156,7 @@ export const products = [
   },
   {
     id: 17,
+    featured: true,
     name: 'Bolo de Cenoura',
     price: 14.9,
     description: 'Fatia fofinha com cobertura de chocolate, igual à da casa da vó.',
@@ -191,6 +194,7 @@ export const products = [
   },
   {
     id: 21,
+    featured: true,
     name: 'Pão de Queijo',
     price: 8,
     description: 'Crocante por fora, macio por dentro e sempre saindo do forno.',
@@ -237,7 +241,16 @@ export const products = [
   },
 ]
 
+// Os mais pedidos (featured) aparecem na página inicial; o resto fica no cardápio completo.
 export const categories = ['Todos', ...new Set(products.map((p) => p.category))]
 
 export const formatPrice = (value) =>
   value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+// "Bebidas Geladas" -> "bebidas-geladas", usado nos links do cardápio.
+export const slugify = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, '-')

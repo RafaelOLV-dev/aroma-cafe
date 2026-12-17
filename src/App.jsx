@@ -16,11 +16,18 @@ import MapScene from './intros/MapScene.jsx'
 import OriginPage from './pages/OriginPage.jsx'
 import KitchenPage from './pages/KitchenPage.jsx'
 import PlacePage from './pages/PlacePage.jsx'
+import MenuPage from './pages/MenuPage.jsx'
+import MenuScene from './intros/MenuScene.jsx'
 import useRoute from './useRoute.js'
 
 const HOME_TITLE = document.title
 
 const PAGES = {
+  cardapio: {
+    Page: MenuPage,
+    title: 'Cardápio',
+    intro: { scene: MenuScene, duration: 2.7, caption: 'Abrindo o cardápio' },
+  },
   origem: {
     Page: OriginPage,
     title: 'Origem consciente',
@@ -41,13 +48,15 @@ const PAGES = {
 export default function App() {
   const [selected, setSelected] = useState(null)
   const route = useRoute()
-  const page = PAGES[route]
+  // "cardapio/confeitaria" -> página "cardapio", aberta na categoria "confeitaria"
+  const [base, param] = route.split('/')
+  const page = PAGES[base]
   const reduceMotion = useReducedMotion()
 
   // A intro toca toda vez que se entra numa página; "seen" guarda a que já terminou.
   const [seen, setSeen] = useState('')
-  const playing = Boolean(page) && !reduceMotion && seen !== route
-  const finishIntro = useCallback(() => setSeen(route), [route])
+  const playing = Boolean(page) && !reduceMotion && seen !== base
+  const finishIntro = useCallback(() => setSeen(base), [base])
 
   useEffect(() => {
     if (!page) setSeen('')
@@ -60,7 +69,7 @@ export default function App() {
       <main>
         {page ? (
           // A página já carrega atrás da intro; a troca de key refaz as animações de entrada dela.
-          <page.Page key={`${route}-${playing}`} />
+          <page.Page key={`${base}-${playing}`} param={param} onViewDetails={setSelected} />
         ) : (
           <>
             <Hero />
@@ -74,7 +83,7 @@ export default function App() {
       <ProductModal product={selected} onClose={() => setSelected(null)} />
       <CartDrawer />
       <Toast />
-      <AnimatePresence>{playing && <Intro key={route} {...page.intro} onEnd={finishIntro} />}</AnimatePresence>
+      <AnimatePresence>{playing && <Intro key={base} {...page.intro} onEnd={finishIntro} />}</AnimatePresence>
     </div>
   )
 }
