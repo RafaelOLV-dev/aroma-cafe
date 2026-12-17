@@ -88,4 +88,3 @@ src/
 ## Créditos
 
 - Fotos: [Pexels](https://www.pexels.com/) (uso livre).
-- Ponto de partida: o e-shop [Aroma Café](https://e-shop-aroma-cafe.vercel.app/), redesenhado e ampliado neste projeto.

@@ -120,11 +120,12 @@ export default function MenuPage({ param, onViewDetails }) {
         return (
           <section key={c} id={`cat-${slugify(c)}`} data-category={c} className="scroll-mt-48 pt-16">
             <Reveal>
-              <div className="flex items-end gap-5">
-                <span className="font-display text-gold text-lg">{String(i + 1).padStart(2, '0')}</span>
-                <h2 className="font-display text-4xl md:text-5xl font-light">{c}</h2>
-                <span className="mb-2 flex-1 h-px bg-crema/10" />
-                <span className="mb-1 text-sm text-crema/40">{items.length} itens</span>
+              {/* No celular o título fica numa linha só: fonte menor, sem quebra, e o contador nunca é espremido. */}
+              <div className="flex items-baseline gap-2.5 sm:gap-3 md:gap-5">
+                <span className="shrink-0 font-display text-gold text-base md:text-lg">{String(i + 1).padStart(2, '0')}</span>
+                <h2 className="whitespace-nowrap font-display text-[clamp(1.25rem,6.8vw,1.75rem)] leading-tight sm:text-4xl md:text-5xl font-light">{c}</h2>
+                <span className="self-center min-w-4 flex-1 h-px bg-crema/10" />
+                <span className="shrink-0 whitespace-nowrap text-xs md:text-sm text-crema/40">{items.length} itens</span>
               </div>
               <p className="mt-3 text-crema/55 italic font-display text-lg">{INTROS[c]}</p>
             </Reveal>
