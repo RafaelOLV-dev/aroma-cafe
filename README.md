@@ -71,7 +71,7 @@ No PowerShell do Windows, se `npm` for bloqueado, use `npm.cmd` no lugar.
 | Textos das páginas internas | `src/data/paginas.js` |
 | Depoimentos | `src/data/testimonials.js` |
 | Fotos | `public/images/` (troque o arquivo mantendo o nome) |
-| Imagem da prévia do link | `public/og-logo.jpg` (1200 × 630) |
+| Imagem da prévia do link | `public/og-logo.png` (1200 × 630) |
 | Cores e fontes | `src/index.css` (bloco `@theme`) |
 
 ## Estrutura
